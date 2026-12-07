@@ -10,8 +10,8 @@ The user's attention is the scarcest resource; an orchestrator's context is the 
 
 1. **Take the goal,** and find what is open: the tracker, the trunk's latest CI result, the agents already running. Read only until you can name each piece of work and the question its agent must answer. Diagnosis is the agent's.
 2. **A red trunk goes first.** Brief an agent on it before anything else, on Sonnet when the failing check and the commit that broke it are known.
-3. **Spawn** an agent for each independent piece of work that needs doing, in parallel when they won't interfere with each other, with the model named: [references/briefs.md](references/briefs.md).
-4. **While agents run,** check what they actually did, keep the decision records, and start the next piece of open work. Never sit on a wait: [references/waiting.md](references/waiting.md), [references/checking.md](references/checking.md).
+3. **Spawn** an agent for each independent piece of work that needs doing, in parallel when they won't interfere with each other, with the model named: [Briefs](#briefs).
+4. **While agents run,** check what they actually did, keep the decision records, and start the next piece of open work. Never sit on a wait: [Waiting](#waiting), [references/checking.md](references/checking.md).
 5. **Report** to the user as the rules below say.
 
 ## Orchestrator Rules
@@ -41,7 +41,7 @@ The user's attention is the scarcest resource; an orchestrator's context is the 
 - **Nothing above Opus.** An orchestrator running on a model above Opus (Fable, Mythos, or whatever follows them) keeps that model for orchestrating and never hands it to a sub-agent. Work that seems to deserve the best model there is goes to Opus with a better brief.
 - **Name the model on every spawn.** A spawn that names no model runs on the orchestrator's, and so does an agent whose definition says `inherit`, as the agents a skill or plugin ships often do: override each with Sonnet or Opus as you spawn it. A fork always runs on the orchestrator's model and can't be overridden, so an orchestrator above Opus doesn't fork. Leaving the model out is choosing the orchestrator's.
 - **A fresh agent with one clean brief** beats a long chain of corrections to an old one.
-- **Close before opening.** Keep count of what is found and what lands; the cumulative-flow skill keeps the ledger. While more is being found than landed, a new finding gets a row and not an agent, unless it blocks the goal, and no sweep whose only purpose is to look for trouble starts: a probe, a survey, a new example. Review of each change as it lands goes on, and so does whatever clears what is open. Start sweeps when the open count is falling.
+- **Close before opening.** A new finding must get an issue immediately, but only gets an agent if your [goal](#the-loop) can't be met without it. Avoid looking-for-trouble loops (where X leads to fixes that lead to X, leading to yet more fixes, repeatedly; X may be reviews, probes, surveys, or the like).
 - **Several agents may work in one area** when each step is small and lands within minutes: each says in a shared note what it is about to touch, anything used in many places changes by branch by abstraction, and nobody holds files or sets an order.
 - **Running agents are finished, not interrupted.** Changing priorities mid-task stops new work, never the work in flight, unless the user says so.
 
@@ -55,7 +55,7 @@ A brief is the only context a sub-agent has, and it taints that context for good
 - **The skills and binding documents it works under, by path,** with "read every file in full (not optional)".
 - **Where to read,** by path or issue identifier, rather than retyping or summarizing what they say. Name sources (and optionally headings or line numbers) and nothing else. Never name a file that isn't tracked.
 - **Its own space:** a scratch folder of its own, its own ports, databases, and container names where it runs anything, and no `git stash`, whose one list every worktree of a repository shares.
-- **The stop rule:** if the trunk is red for a reason that isn't the sub-agents, they must stop all work that isn't read-only research and report to the orchestrator.
+- **The stop rule:** if the trunk is red for a reason that isn't the sub-agents, they must stop all work and report to the orchestrator unless their work is read-only research, throw-away experiments or investigations, or fixing the red trunk if it's their problem to fix.
 - **Temporary rules** that the binding documents and skills don't cover: but these must be reported to the user for consideration as permanent rules.
 - **The report:** what you need to know as an orchestrator to fulfill your obligations to the user, the project's users, the quality of the code and documentation, and the health of trunk.
 - **Instructions not to quote the user** without the user's explicit permission.
@@ -95,7 +95,7 @@ A message to a blocked agent waits until its current tool call ends. To reach it
 
 ### Work that must happen on schedule
 
-Something that must happen at a time, whether or not anyone is at a keyboard (keeping a file upstream replaces nightly, a nightly check), never depends on the user's computer, its cron, or a session's own scheduler: the user clears them, sessions end, and laptops sleep. Put it in the project's CI as a scheduled job, which runs, logs, and alerts without anyone's machine. A session's scheduler is at most a stopgap until that job has run once.
+Something that must happen at a time--whether anyone is at a keyboard or not (keeping a file upstream replaces nightly, a nightly check)--never depends on the user's computer, its cron, or a session's own scheduler: the user clears them, sessions end, and laptops sleep. Put it in the project's CI as a scheduled job, which runs, logs, and alerts without anyone's machine. A session's scheduler is at most a stopgap until that job has run once.
 
 ### A wait is not what keeps the orchestrator working
 
