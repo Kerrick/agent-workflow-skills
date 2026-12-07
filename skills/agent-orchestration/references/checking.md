@@ -23,7 +23,7 @@ Agents patch their first draft rather than rethink it, and defend earlier work w
 
 A review is only as independent as its brief.
 
-- **Say who is briefing.** When the agent that made the work, or commissioned it, also briefs its reviewer, the brief says so, and says what part that agent played in each thing under review.
+- **Say who is briefing.** When the agent that made the work, or commissioned it, also briefs its reviewer, bias creeps in. The orchestrator says what part they or their briefs played in each thing under review.
 - **The standard comes from the user or the project's rules,** in their words. A maker's own summary of the standard grades the work against its own instructions.
 - **Describe the pieces of work evenly.** "Written alone" beside "written with the user, following a named method" tilts the reviewer before it reads either.
 - **Agreement between agents that share a source is one finding, not two.** Agents briefed by the same agent, or running the same model over the same files, repeat each other. Have the agreed claims checked as well as the disputed ones.
